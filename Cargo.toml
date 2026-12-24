@@ -5,3 +5,6 @@ edition = "2024"
 
 [dependencies]
 rapier3d = "0.36.1"
+
+[dev-dependencies]
+macroquad = "0.4.16"
