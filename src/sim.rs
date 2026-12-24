@@ -11,7 +11,7 @@ impl Sim {
 		let ground = RigidBodyBuilder::fixed().translation(Vector::new(0., -0.5, 0.));
 		let ground_shape = ColliderBuilder::cuboid(50., 0.5, 50.);
 		let test_box = RigidBodyBuilder::dynamic().translation(Vector::new(0., 1.5, 0.));
-		let test_box_shape = ColliderBuilder::cuboid(10., 10., 10.);
+		let test_box_shape = ColliderBuilder::cuboid(1., 0.5, 1.);
 
 		// insert objs
 		world.insert(ground, ground_shape);
@@ -19,5 +19,21 @@ impl Sim {
 
 		// return
 		Sim {world}
+	}
+
+	// progress forward one unit of time
+	pub fn step(&mut self) {
+		self.world.step();
+	}
+
+	//retrieve list of all rigid body translations in world
+	pub fn positions(&mut self) -> Vec<Vector> {
+		let mut list = Vec::new();
+
+		for (_, body) in self.world.rigid_bodies() {
+			list.push(body.translation());
+		}
+
+		list
 	}
 }
