@@ -27,7 +27,7 @@ impl Sim {
 	}
 
 	//retrieve list of all rigid body translations in world
-	pub fn positions(&mut self) -> Vec<Vector> {
+	pub fn positions(&self) -> Vec<Vector> {
 		let mut list = Vec::new();
 
 		for (_, body) in self.world.rigid_bodies() {
