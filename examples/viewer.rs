@@ -33,7 +33,7 @@ async fn main() {
 			
 			let (x,y,z) = grid.position(slot);
 			if grid.is_filled(x, y, z) {
-				// the .25 scale is because of the way it is
+				// the .25 scale is because of the way it is (each voxel is .25 meter)
 				let pos = vec3(x as f32, y as f32, z as f32) * 0.25;
 				draw_cube_wires(pos, vec3(2.0, 1.5, 2.0), PINK);
 			}
