@@ -1,12 +1,18 @@
+use macroquad::input::KeyCode::P;
 use macroquad::prelude::*;
 use flimflangle::sim::Sim;
+use flimflangle::voxels::VoxelGrid;
+
+const GRID_SIZE_X: usize = 8;
+const GRID_SIZE_Y: usize = 8;
+const GRID_SIZE_Z: usize = 8;
 
 #[macroquad::main("Viewer")]
 async fn main() {
 
 	let mut sim = Sim::new();
-
-
+	let mut grid = VoxelGrid::new(GRID_SIZE_X, GRID_SIZE_Y, GRID_SIZE_Z);
+	grid.remove(7, 7, 7);
 
 	loop {
 		// progress physics one step
@@ -22,11 +28,16 @@ async fn main() {
 		});
 		draw_grid(32, 1.0, GRAY, ORANGE);
 
-
-		// does change
-		let box_pos = sim.positions()[1];
-		draw_cube_wires(vec3(box_pos.x,box_pos.y, box_pos.z), vec3(2.0, 1.5, 2.0), PINK);
-
+		// check each voxel
+		for slot in 0..grid.slot_count() {
+			
+			let (x,y,z) = grid.position(slot);
+			if grid.is_filled(x, y, z) {
+				// the .25 scale is because of the way it is
+				let pos = vec3(x as f32, y as f32, z as f32) * 0.25;
+				draw_cube_wires(pos, vec3(2.0, 1.5, 2.0), PINK);
+			}
+		}
 
 		// self-explanatory
 		next_frame().await
