@@ -1,3 +1,7 @@
+/*******************************************************************************
+ * VOXEL STRUCT
+ *******************************************************************************/
+
 #[derive(Clone, Copy)]
 pub struct Voxel {
 	pub health: u8,
@@ -6,7 +10,9 @@ pub struct Voxel {
 	 */
 }
 
-
+/*******************************************************************************
+ * VOXELGRID STRUCT
+ *******************************************************************************/
 
 pub struct VoxelGrid {
 	// number of voxels along that coord
@@ -18,6 +24,10 @@ pub struct VoxelGrid {
 	// Indexed by: (x) + (y * size_x) + (z * size_x * size_y)
 	cells: Vec<Option<Voxel>>,
 }
+
+/*******************************************************************************
+ * VOXELGRID IMPL
+ *******************************************************************************/
 
 impl VoxelGrid {
 	pub fn new(size_x: usize, size_y: usize, size_z: usize) -> Self {

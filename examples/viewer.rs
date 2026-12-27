@@ -2,11 +2,18 @@ use macroquad::prelude::*;
 use flimflangle::sim::Sim;
 use flimflangle::voxels::VoxelGrid;
 
+/*******************************************************************************
+ * CONSTS
+ *******************************************************************************/
 const GRID_SIZE_X: usize = 8;
 const GRID_SIZE_Y: usize = 8;
 const GRID_SIZE_Z: usize = 8;
 const VOXEL_SIZE: f32 = 0.25;
 const VOXEL_BLOCK_SIZE: Vec3 = vec3(VOXEL_SIZE, VOXEL_SIZE, VOXEL_SIZE);
+
+/*******************************************************************************
+ * MAIN
+ *******************************************************************************/
 
 #[macroquad::main("Viewer")]
 async fn main() {
