@@ -31,4 +31,21 @@ impl VoxelGrid {
 	pub fn index(&self, x: usize, y: usize, z: usize) -> usize {
 		x + (y * self.size_x) + (z * self.size_y * self.size_x)
 	}
+
+	// returns true if the slot is not none
+	pub fn is_filled(&self, x: usize, y: usize, z: usize) -> bool {
+		// retrieve slot #
+		let slot_num = self.index(x, y, z);
+
+		// return if slot number is not none
+		self.cells[slot_num].is_some()
+	}
+
+	// removes slot from grid
+	pub fn remove(&mut self, x: usize, y: usize, z: usize) {
+		// retrieve slot #
+		let slot_num = self.index(x, y, z);
+
+		self.cells[slot_num] = None;
+	}
 }
