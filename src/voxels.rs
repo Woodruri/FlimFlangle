@@ -1,0 +1,34 @@
+#[derive(Clone, Copy)]
+pub struct Voxel {
+	pub health: u8,
+	/*
+	TODO: materials and whatever else eventually
+	 */
+}
+
+
+
+pub struct VoxelGrid {
+	// number of voxels along that coord
+	size_x: usize,
+	size_y: usize,
+	size_z: usize,
+
+	// full 3d space in a single vec because I think triple nested vectors would be very gross and disgusting and I don't wanna do that
+	// Indexed by: (x) + (y * size_x) + (z * size_x * size_y)
+	cells: Vec<Option<Voxel>>,
+}
+
+impl VoxelGrid {
+	pub fn new(size_x: usize, size_y: usize, size_z: usize) -> Self {
+		let cells = vec![Some(Voxel { health: 3}); size_x * size_y * size_z];
+
+		VoxelGrid { size_x, size_y, size_z, cells }
+	}
+
+
+	// pousition into a specific slot number
+	pub fn index(&self, x: usize, y: usize, z: usize) -> usize {
+		x + (y * self.size_x) + (z * self.size_y * self.size_x)
+	}
+}
