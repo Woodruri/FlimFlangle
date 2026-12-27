@@ -26,10 +26,22 @@ impl VoxelGrid {
 		VoxelGrid { size_x, size_y, size_z, cells }
 	}
 
+	pub fn slot_count(&self) -> usize {
+		self.cells.len()
+	}
 
 	// pousition into a specific slot number
 	pub fn index(&self, x: usize, y: usize, z: usize) -> usize {
 		x + (y * self.size_x) + (z * self.size_y * self.size_x)
+	}
+
+	// position directly, reverse of index
+	pub fn position(&self, slot: usize) -> (usize, usize, usize) {
+		let x = slot % self.size_x;
+		let y = (slot / self.size_x) % self.size_y;
+		let z = slot / (self.size_x * self.size_y);
+		
+		(x, y, z)
 	}
 
 	// returns true if the slot is not none
