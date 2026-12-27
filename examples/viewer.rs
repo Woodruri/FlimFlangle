@@ -6,6 +6,7 @@ use flimflangle::voxels::VoxelGrid;
 const GRID_SIZE_X: usize = 8;
 const GRID_SIZE_Y: usize = 8;
 const GRID_SIZE_Z: usize = 8;
+const VOXEL_SIZE: f32 = 0.25;
 
 #[macroquad::main("Viewer")]
 async fn main() {
@@ -33,8 +34,7 @@ async fn main() {
 			
 			let (x,y,z) = grid.position(slot);
 			if grid.is_filled(x, y, z) {
-				// the .25 scale is because of the way it is (each voxel is .25 meter)
-				let pos = vec3(x as f32, y as f32, z as f32) * 0.25;
+				let pos = vec3(x as f32, y as f32, z as f32) * VOXEL_SIZE;
 				draw_cube_wires(pos, vec3(2.0, 1.5, 2.0), PINK);
 			}
 		}
